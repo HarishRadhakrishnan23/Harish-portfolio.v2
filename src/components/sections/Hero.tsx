@@ -1,10 +1,10 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, FileText } from "lucide-react";
 import DeployTerminal from "@/components/DeployTerminal";
 import RolePills from "@/components/RolePills";
 import { useTilt } from "@/hooks/useTilt";
 import { RESUMES, PHOTO } from "@/content/profile";
-import type { Role } from "@/content/roles";
+import { ROLES, type Role } from "@/content/roles";
 
 export default function Hero({
   role,
@@ -14,6 +14,7 @@ export default function Hero({
   onRole: (r: Role) => void;
 }) {
   const tilt = useTilt(6);
+  const roleLabel = ROLES.find((r) => r.id === role)?.label ?? "Everything";
 
   return (
     <section id="top" className="relative overflow-hidden">
@@ -45,9 +46,27 @@ export default function Hero({
               <p className="text-sm text-ink-faint">AI Automation Intern @ Emerson</p>
             </div>
           </motion.div>
-          <div className="mb-7">
+
+          <p className="eyebrow mb-3">Pick a lens to view me through</p>
+          <div className="mb-2.5">
             <RolePills active={role} onChange={onRole} />
           </div>
+          <div className="mb-7 h-5">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={role}
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{ duration: 0.2 }}
+                className="text-sm text-ink-faint"
+              >
+                Showing projects, skills & resume for{" "}
+                <span className="text-accent">{roleLabel}</span>
+              </motion.p>
+            </AnimatePresence>
+          </div>
+
           <h1 className="mb-5 text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl lg:text-[3.4rem]">
             I take ML from
             <br />
@@ -64,8 +83,8 @@ export default function Hero({
             <a href="#work" className="btn btn-primary">
               See what I&apos;ve shipped <ArrowRight size={16} />
             </a>
-            <a href={RESUMES[role]} download className="btn btn-outline">
-              <FileText size={16} /> Resume
+            <a href={RESUMES[role]} download className="btn btn-outline" key={role}>
+              <FileText size={16} /> {roleLabel} resume
             </a>
           </div>
         </div>
