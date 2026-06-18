@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    margin: 0;
+  }
+  ::selection { background: #14B8B0; color: #06201E; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #0A0E14; }
+  ::-webkit-scrollbar-thumb { background: #1E2530; border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2A3340; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-content px-6 md:px-10; }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-surface-2 p-6 transition-colors;
+  }
+  .card:hover { @apply border-border-bright; }
+  .pill {
+    @apply rounded-full border border-border bg-surface-2 px-4 py-1.5 text-sm font-medium text-ink-dim transition-all;
+  }
+  .pill[data-active="true"] {
+    @apply border-accent bg-accent text-accent-ink;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-transform active:scale-[0.98];
+  }
+  .btn-primary { @apply bg-accent text-accent-ink; }
+  .btn-outline { @apply border-[1.5px] border-border-bright text-ink hover:border-accent; }
+  .tag {
+    @apply rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink-dim;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
