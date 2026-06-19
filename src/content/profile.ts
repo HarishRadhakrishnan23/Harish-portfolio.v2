@@ -146,9 +146,9 @@ export const CONTACT = {
   email: "harishradhakrishnan2304@gmail.com",
   phone: "+91 9884136110",
   location: "Chennai, India",
-  website: "https://www.harishradhakrishnan.com",
+  website: "https://harish-portfolio-v2.vercel.app/",
   github: "https://github.com/HarishRadhakrishnan23",
-  linkedin: "https://www.linkedin.com/in/HarishRadhakrishnan",
+  linkedin: "https://www.linkedin.com/in/harish-radhakrishnan-207523255/",
 };
 
 export const PHOTO = "/profile/harish.png";
